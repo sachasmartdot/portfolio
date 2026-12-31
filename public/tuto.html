@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comment je construis mon portfolio</title>
+<style>
+  :root { color-scheme: light dark; --fond:#fff; --texte:#1c1c1c; --doux:#5c5c5c; --trait:#d8d8d8; --bleu:#1f4e8c; }
+  @media (prefers-color-scheme: dark) { :root { --fond:#161616; --texte:#ededed; --doux:#ababab; --trait:#3a3a3a; --bleu:#8ab4ee; } }
+  body { background:var(--fond); color:var(--texte); font:17px/1.6 system-ui, sans-serif; max-width:40rem; margin:0 auto; padding:1.5rem 1rem 3rem; }
+  h1, h2 { font-family:Georgia, serif; line-height:1.25; }
+  a { color:var(--bleu); }
+  .doux { color:var(--doux); }
+  article { border-top:1px solid var(--trait); border-bottom:1px solid var(--trait); min-height:17rem; }
+  dt { font-weight:600; margin-top:.6rem; }
+  dd { margin:0; }
+  code { overflow-wrap:anywhere; }
+  nav { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:1rem; }
+  button { font:inherit; padding:.5rem 1rem; background:transparent; color:var(--bleu); border:1px solid var(--bleu); border-radius:4px; cursor:pointer; }
+  button:disabled { opacity:.4; cursor:default; }
+</style>
+</head>
+<body>
+<a href="/">Retour à l’accueil</a>
+<h1>Comment je construis mon portfolio</h1>
+<p class="doux">Version 1. La trace de mon projet, étape par étape.</p>
+
+<p id="position" class="doux" aria-live="polite"></p>
+<article id="etape"></article>
+<nav>
+  <button id="precedent">Précédent</button>
+  <button id="suivant">Suivant</button>
+  <button id="debut">Tout recommencer</button>
+</nav>
+<noscript><p>Activez JavaScript pour suivre les étapes.</p></noscript>
+
+<script>
+// Pour ajouter une étape : ajouter un bloc { titre, texte } à la fin de la liste.
+const etapes = [
+  { titre: "Créer le dépôt", texte: `
+    <p>Un dépôt est le dossier de mon projet sur GitHub. Il garde les fichiers et leur histoire.</p>
+    <p>Sur GitHub : <strong>+</strong>, puis <strong>New repository</strong>.</p>` },
+  { titre: "Créer la première page", texte: `
+    <p>J’ai créé le fichier <code>index.html</code> avec <strong>Add file</strong>, puis <strong>Create new file</strong>.</p>
+    <p>C’est la page que le visiteur voit en premier.</p>` },
+  { titre: "Comprendre ce que j’ai collé", texte: `
+    <dl>
+      <dt><code>lang="fr"</code></dt><dd>La page est en français.</dd>
+      <dt><code>charset="utf-8"</code></dt><dd>Les accents s’affichent correctement.</dd>
+      <dt><code>viewport</code></dt><dd>La page s’adapte au téléphone.</dd>
+      <dt><code>&lt;title&gt;</code></dt><dd>Le nom affiché dans l’onglet.</dd>
+      <dt><code>&lt;h1&gt;</code> et <code>&lt;p&gt;</code></dt><dd>Le grand titre et un paragraphe.</dd>
+    </dl>` },
+  { titre: "Enregistrer avec un commit", texte: `
+    <p>Le bouton <strong>Commit changes</strong> enregistre une photo datée de mon travail, avec un message.</p>
+    <p>Mon premier message : <code>Create index.html</code>.</p>` },
+  { titre: "Lire l’historique", texte: `
+    <p>Le tableau du dépôt a trois colonnes :</p>
+    <dl>
+      <dt>Name</dt><dd>Le nom du fichier ou du dossier.</dd>
+      <dt>Last commit message</dt><dd>Ce que dit le dernier enregistrement.</dd>
+      <dt>Last commit date</dt><dd>Depuis quand il date.</dd>
+    </dl>` }
+];
+
+let i = 0;
+const $ = id => document.getElementById(id);
+function afficher() {
+  $("position").textContent = "Étape " + (i + 1) + " sur " + etapes.length;
+  $("etape").innerHTML = "<h2>" + etapes[i].titre + "</h2>" + etapes[i].texte;
+  $("precedent").disabled = i === 0;
+  $("suivant").disabled = i === etapes.length - 1;
+}
+$("precedent").onclick = () => { i--; afficher(); };
+$("suivant").onclick = () => { i++; afficher(); };
+$("debut").onclick = () => { i = 0; afficher(); };
+afficher();
+</script>
+</body>
+</html>
