@@ -5,25 +5,28 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Comment je construis mon portfolio</title>
 <style>
-  :root { color-scheme: light dark; --fond:#fff; --texte:#1c1c1c; --doux:#5c5c5c; --trait:#d8d8d8; --bleu:#1f4e8c; }
-  @media (prefers-color-scheme: dark) { :root { --fond:#161616; --texte:#ededed; --doux:#ababab; --trait:#3a3a3a; --bleu:#8ab4ee; } }
-  body { background:var(--fond); color:var(--texte); font:17px/1.6 system-ui, sans-serif; max-width:40rem; margin:0 auto; padding:1.5rem 1rem 3rem; }
-  h1, h2 { font-family:Georgia, serif; line-height:1.25; }
-  a { color:var(--bleu); }
-  .doux { color:var(--doux); }
-  article { border-top:1px solid var(--trait); border-bottom:1px solid var(--trait); min-height:17rem; }
-  dt { font-weight:600; margin-top:.6rem; }
-  dd { margin:0; }
-  code { overflow-wrap:anywhere; }
-  nav { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:1rem; }
-  button { font:inherit; padding:.5rem 1rem; background:transparent; color:var(--bleu); border:1px solid var(--bleu); border-radius:4px; cursor:pointer; }
-  button:disabled { opacity:.4; cursor:default; }
+  :root{color-scheme:light dark;--fond:#fff;--texte:#1c1c1c;--doux:#5c5c5c;--trait:#d8d8d8;--bleu:#1f4e8c}
+  @media (prefers-color-scheme:dark){:root{--fond:#161616;--texte:#ededed;--doux:#ababab;--trait:#3a3a3a;--bleu:#8ab4ee}}
+  body{background:var(--fond);color:var(--texte);font:17px/1.6 system-ui,sans-serif;max-width:42rem;margin:0 auto;padding:1.5rem 1rem 3rem}
+  h1,h2,h3{font-family:Georgia,serif;line-height:1.25}
+  a{color:var(--bleu)} .doux{color:var(--doux);font-size:.9rem}
+  #etape{border-top:1px solid var(--trait);border-bottom:1px solid var(--trait);padding-bottom:1rem}
+  pre{border:1px solid var(--trait);border-radius:4px;padding:.75rem;overflow-x:auto;font-size:.85rem;line-height:1.5}
+  code{overflow-wrap:anywhere}
+  .fiche{border-left:3px solid var(--bleu);padding-left:.9rem;margin:1.25rem 0}
+  .fiche h3{margin:0 0 .3rem} .fiche p{margin:.2rem 0}
+  .tag{display:inline-block;border:1px solid var(--trait);border-radius:99px;padding:0 .6rem;font-size:.8rem;margin-right:.3rem}
+  nav{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+  button{font:inherit;padding:.5rem 1rem;background:transparent;color:var(--bleu);border:1px solid var(--bleu);border-radius:4px;cursor:pointer}
+  button:disabled{opacity:.4;cursor:default}
 </style>
 </head>
 <body>
 <a href="/">Retour à l’accueil</a>
 <h1>Comment je construis mon portfolio</h1>
-<p class="doux">Version 1. La trace de mon projet, étape par étape.</p>
+<p class="doux">Par SALLA MBARGA Marc N. S.<br>
+Publié le 1er janvier 2027 · Dernière modification le 1er janvier 2027 · Version 1.1 · <span id="lecture"></span></p>
+<p>La trace de mon projet : ce que j’ai fait, les fichiers créés et pourquoi ils comptent.</p>
 
 <p id="position" class="doux" aria-live="polite"></p>
 <article id="etape"></article>
@@ -34,46 +37,78 @@
 </nav>
 <noscript><p>Activez JavaScript pour suivre les étapes.</p></noscript>
 
+<h2>Sources</h2>
+<ul>
+  <li><a href="https://developers.cloudflare.com/workers/static-assets/">Cloudflare : fichiers statiques sur Workers</a></li>
+  <li><a href="https://developers.cloudflare.com/workers/framework-guides/automatic-configuration">Cloudflare : configuration automatique</a></li>
+  <li><a href="https://developers.cloudflare.com/workers/static-assets/migration-guides/github-pages-to-workers/">Cloudflare : passer de GitHub Pages à Workers</a></li>
+</ul>
+<p class="doux">Les « j’aime » et les commentaires arriveront à une prochaine étape.</p>
+
 <script>
-// Pour ajouter une étape : ajouter un bloc { titre, texte } à la fin de la liste.
+// Fiche d'un fichier ou d'une clé : nom, rôle, obligatoire ?, conséquence s'il manque.
+const fiche = (nom, role, oblige, sans) => `<div class="fiche"><h3><code>${nom}</code></h3>
+<p><strong>Rôle :</strong> ${role}</p><p><strong>Obligatoire :</strong> ${oblige}</p><p><strong>Sans lui :</strong> ${sans}</p></div>`;
+
+// Pour ajouter une étape : ajouter un bloc à la fin de la liste.
 const etapes = [
-  { titre: "Créer le dépôt", texte: `
-    <p>Un dépôt est le dossier de mon projet sur GitHub. Il garde les fichiers et leur histoire.</p>
-    <p>Sur GitHub : <strong>+</strong>, puis <strong>New repository</strong>.</p>` },
-  { titre: "Créer la première page", texte: `
-    <p>J’ai créé le fichier <code>index.html</code> avec <strong>Add file</strong>, puis <strong>Create new file</strong>.</p>
-    <p>C’est la page que le visiteur voit en premier.</p>` },
-  { titre: "Comprendre ce que j’ai collé", texte: `
-    <dl>
-      <dt><code>lang="fr"</code></dt><dd>La page est en français.</dd>
-      <dt><code>charset="utf-8"</code></dt><dd>Les accents s’affichent correctement.</dd>
-      <dt><code>viewport</code></dt><dd>La page s’adapte au téléphone.</dd>
-      <dt><code>&lt;title&gt;</code></dt><dd>Le nom affiché dans l’onglet.</dd>
-      <dt><code>&lt;h1&gt;</code> et <code>&lt;p&gt;</code></dt><dd>Le grand titre et un paragraphe.</dd>
-    </dl>` },
-  { titre: "Enregistrer avec un commit", texte: `
-    <p>Le bouton <strong>Commit changes</strong> enregistre une photo datée de mon travail, avec un message.</p>
-    <p>Mon premier message : <code>Create index.html</code>.</p>` },
-  { titre: "Lire l’historique", texte: `
-    <p>Le tableau du dépôt a trois colonnes :</p>
-    <dl>
-      <dt>Name</dt><dd>Le nom du fichier ou du dossier.</dd>
-      <dt>Last commit message</dt><dd>Ce que dit le dernier enregistrement.</dd>
-      <dt>Last commit date</dt><dd>Depuis quand il date.</dd>
-    </dl>` }
+ { titre:"Créer le dépôt", tags:["GitHub"],
+   arbre:`portfolio/\n└── README.md`,
+   texte:`<p>Un dépôt est le dossier du projet sur GitHub. Il garde les fichiers et leur histoire.</p>` +
+   fiche("README.md","présenter le projet à celui qui ouvre le dépôt.","non.","le site fonctionne, mais le visiteur du dépôt n’a aucune explication.") },
+ { titre:"Créer la page d’accueil", tags:["HTML"],
+   arbre:`portfolio/\n├── public/\n│   └── index.html\n└── README.md`,
+   texte:`<p>Le dossier <code>public</code> contient ce que les visiteurs peuvent voir.</p>` +
+   fiche("public/index.html","la page affichée à l’adresse principale du site.","oui, pour avoir une page d’accueil.","l’adresse principale affiche une erreur « page introuvable ».") },
+ { titre:"Comprendre la page", tags:["HTML"],
+   texte:`<dl>
+   <dt><code>lang="fr"</code></dt><dd>Indique la langue. Recommandé : sans lui, un lecteur d’écran peut mal prononcer.</dd>
+   <dt><code>charset="utf-8"</code></dt><dd>Lit les accents. Recommandé : sans lui, « é » peut s’afficher de travers.</dd>
+   <dt><code>viewport</code></dt><dd>Adapte la page au téléphone. Sans lui, le texte paraît minuscule.</dd>
+   <dt><code>&lt;title&gt;</code></dt><dd>Nomme l’onglet. Sans lui, l’onglet montre souvent l’adresse.</dd></dl>` },
+ { titre:"Enregistrer et lire l’historique", tags:["Git"],
+   texte:`<p>Un <strong>commit</strong> est une photo datée du travail, avec un message. Mon premier : <code>Create index.html</code>.</p>
+   <p>Le tableau du dépôt montre le nom du fichier, le message du dernier commit et sa date.</p>` },
+ { titre:"Dire à Cloudflare quoi publier", tags:["Cloudflare","Déploiement"],
+   arbre:`portfolio/\n├── public/\n│   ├── index.html\n│   └── tuto.html\n├── README.md\n└── wrangler.jsonc`,
+   texte:`<p><code>wrangler.jsonc</code> est la fiche de réglages lue au moment de la mise en ligne.</p>
+<pre>{
+  "name": "portfolio",
+  "compatibility_date": "2026-12-31",
+  "assets": { "directory": "./public" }
+}</pre>
+<p>Une paire <strong>clé : valeur</strong> est une case étiquetée. La clé (à gauche) dit de quel réglage il s’agit, la valeur (à droite) dit mon choix. Les accolades regroupent les paires.</p>` +
+   fiche("wrangler.jsonc","régler la mise en ligne.","pas strictement : Cloudflare sait deviner des réglages, mais je préfère les écrire.","Cloudflare tente une configuration automatique et propose de l’ajouter au dépôt.") +
+   fiche('"name"',"le nom du projet chez Cloudflare ; il apparaît dans l’adresse.","oui, dans ce fichier.","la mise en ligne ne sait pas quel projet mettre à jour. Il doit être identique au nom choisi chez Cloudflare.") +
+   fiche('"compatibility_date"',"fixer la version du comportement de Cloudflare à une date.","oui.","la commande de mise en ligne refuse de continuer.") +
+   fiche('"assets" › "directory"',"désigner le dossier à publier, ici <code>public</code>.","oui, pour ce site.","Cloudflare ne sait pas quels fichiers montrer.") },
+ { titre:"Mettre en ligne", tags:["Cloudflare","Déploiement"],
+   texte:`<p>Déployer, c’est copier le site sur des serveurs toujours allumés.</p>
+   <p>Chemin suivi : <strong>Workers &amp; Pages</strong>, <strong>Create</strong>, <strong>Import a repository</strong>, puis <strong>Deploy</strong>.</p>
+   <p>J’ai obtenu une adresse en <code>workers.dev</code>. La page <code>tuto.html</code> s’ouvre aussi avec <code>/tuto</code> : l’extension est retirée automatiquement.</p>
+   <p class="doux">Pourquoi Cloudflare plutôt qu’un autre hébergeur : mon site aura besoin d’un petit serveur pour les commentaires. Une comparaison détaillée viendra plus tard.</p>` }
 ];
 
-let i = 0;
 const $ = id => document.getElementById(id);
-function afficher() {
-  $("position").textContent = "Étape " + (i + 1) + " sur " + etapes.length;
-  $("etape").innerHTML = "<h2>" + etapes[i].titre + "</h2>" + etapes[i].texte;
+let i = 0;
+function afficher(){
+  const e = etapes[i];
+  // L'arborescence affichée est la dernière connue à cette étape.
+  const arbre = etapes.slice(0,i+1).reverse().find(x => x.arbre).arbre;
+  $("position").textContent = "Étape " + (i+1) + " sur " + etapes.length;
+  $("etape").innerHTML = `<h2>${e.titre}</h2><p>${e.tags.map(t=>`<span class="tag">${t}</span>`).join("")}</p>
+    <p class="doux">Arborescence à cette étape</p><pre>${arbre}</pre>${e.texte}`;
   $("precedent").disabled = i === 0;
-  $("suivant").disabled = i === etapes.length - 1;
+  $("suivant").disabled = i === etapes.length-1;
+  history.replaceState(null,"","#etape-"+(i+1));
 }
 $("precedent").onclick = () => { i--; afficher(); };
 $("suivant").onclick = () => { i++; afficher(); };
 $("debut").onclick = () => { i = 0; afficher(); };
+const n = Number(location.hash.replace("#etape-",""));
+if (n >= 1 && n <= etapes.length) i = n-1;
+const mots = etapes.map(e=>e.texte.replace(/<[^>]+>/g," ")).join(" ").split(/\s+/).length;
+$("lecture").textContent = "Lecture : environ " + Math.max(1,Math.round(mots/200)) + " min";
 afficher();
 </script>
 </body>
