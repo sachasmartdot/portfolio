@@ -25,7 +25,7 @@
 <a href="/">Retour à l’accueil</a>
 <h1>Comment je construis mon portfolio</h1>
 <p class="doux">Par SALLA MBARGA Marc N. S.<br>
-Publié le 1er janvier 2027 · Dernière modification le 1er janvier 2027 · Version 1.1 · <span id="lecture"></span></p>
+Publié le 1er janvier 2027 · Dernière modification le 1er janvier 2027 · Version 1.2 · <span id="lecture"></span></p>
 <p>La trace de mon projet : ce que j’ai fait, les fichiers créés et pourquoi ils comptent.</p>
 
 <p id="position" class="doux" aria-live="polite"></p>
@@ -42,6 +42,8 @@ Publié le 1er janvier 2027 · Dernière modification le 1er janvier 2027 · Ver
   <li><a href="https://developers.cloudflare.com/workers/static-assets/">Cloudflare : fichiers statiques sur Workers</a></li>
   <li><a href="https://developers.cloudflare.com/workers/framework-guides/automatic-configuration">Cloudflare : configuration automatique</a></li>
   <li><a href="https://developers.cloudflare.com/workers/static-assets/migration-guides/github-pages-to-workers/">Cloudflare : passer de GitHub Pages à Workers</a></li>
+  <li><a href="https://www.cloudflare.com/en-gb/our-story">Cloudflare : histoire de l’entreprise</a></li>
+  <li><a href="https://blog.cloudflare.com/a-letter-from-cloudflares-founders-2020/">Cloudflare : lettre des fondateurs (2020)</a></li>
 </ul>
 <p class="doux">Les « j’aime » et les commentaires arriveront à une prochaine étape.</p>
 
@@ -86,7 +88,43 @@ const etapes = [
    texte:`<p>Déployer, c’est copier le site sur des serveurs toujours allumés.</p>
    <p>Chemin suivi : <strong>Workers &amp; Pages</strong>, <strong>Create</strong>, <strong>Import a repository</strong>, puis <strong>Deploy</strong>.</p>
    <p>J’ai obtenu une adresse en <code>workers.dev</code>. La page <code>tuto.html</code> s’ouvre aussi avec <code>/tuto</code> : l’extension est retirée automatiquement.</p>
-   <p class="doux">Pourquoi Cloudflare plutôt qu’un autre hébergeur : mon site aura besoin d’un petit serveur pour les commentaires. Une comparaison détaillée viendra plus tard.</p>` }
+   <p class="doux">Pourquoi Cloudflare plutôt qu’un autre hébergeur : mon site aura besoin d’un petit serveur pour les commentaires. Une comparaison détaillée viendra plus tard.</p>` },
+ { titre:"Comprendre Cloudflare", tags:["Cloudflare","Hébergement"],
+   texte:`<h3>C’est quoi ?</h3>
+<p>Cloudflare est une entreprise qui exploite un réseau de serveurs répartis dans le monde. Elle sert à mettre des sites en ligne, à les accélérer et à les protéger.</p>
+<p><code>dash.cloudflare.com</code> est son tableau de bord : la page où je me connecte pour gérer mon projet. Les visiteurs n’y vont jamais.</p>
+<h3>Un peu d’histoire</h3>
+<p>Tout part de Project Honey Pot (2004), un outil de Matthew Prince et Lee Holloway pour comprendre d’où venait le courrier indésirable. Ses utilisateurs voulaient aussi bloquer les menaces. Avec Michelle Zatlyn, ils fondent Cloudflare en 2009 et la lancent le 27 septembre 2010. La plateforme Workers, que j’utilise, est arrivée en 2017.</p>
+<h3>Quel problème pour moi ?</h3>
+<p>Mon ordinateur ne peut pas rester allumé jour et nuit pour répondre aux visiteurs. Il me faut des serveurs qui le font, gratuitement pour un petit site.</p>
+<h3>Qui fait quoi ?</h3>
+<pre>Moi (je code)
+   │ commit
+   ▼
+GitHub (garde mes fichiers)
+   │ Cloudflare voit le changement
+   ▼
+Cloudflare (publie le dossier public/)
+   ▲                    │
+   │ demande une page   │ envoie la page
+   │                    ▼
+        Le visiteur</pre>
+<h3>Les alternatives</h3>
+<dl>
+<dt><a href="https://docs.github.com/en/pages">GitHub Pages</a></dt><dd>Publie des fichiers fixes directement depuis GitHub.</dd>
+<dt><a href="https://vercel.com">Vercel</a> et <a href="https://www.netlify.com">Netlify</a></dt><dd>Publient des sites depuis un dépôt et proposent aussi des fonctions côté serveur.</dd>
+<dt><a href="https://render.com">Render</a></dt><dd>Héberge des sites, des services et des bases de données.</dd>
+</dl>
+<p>Ils sont capables eux aussi. Je choisis Cloudflare pour réunir plus tard le site, les commentaires et leur base de données au même endroit. Ce n’est pas encore fait.</p>` },
+ { titre:"Construire la page d’accueil", tags:["HTML","CSS"],
+   arbre:`portfolio/\n├── public/\n│   ├── index.html\n│   ├── marc-salla-mbarga-nb.jpg\n│   └── tuto.html\n├── README.md\n└── wrangler.jsonc`,
+   texte:`<p>La page d’accueil présente qui je suis, mes projets dans un menu dépliant et mes contacts.</p><h3>À comprendre</h3>` +
+   fiche("marc-salla-mbarga-nb.jpg","ma photo en noir et blanc.","non.","la page s’affiche avec le texte de remplacement à la place de la photo.") +
+   `<dl>
+<dt><code>&lt;details&gt;</code> et <code>&lt;summary&gt;</code></dt><dd>Créent un menu dépliant sans JavaScript. <code>summary</code> est le titre cliquable. Facultatifs : sans eux, tout s’affiche d’un coup.</dd>
+<dt><code>src="marc-salla-mbarga-nb.jpg"</code></dt><dd>Dit où trouver l’image, ici à côté de la page. Obligatoire : sans lui, pas d’image. Le nom doit être exactement le même.</dd>
+<dt><code>alt="..."</code></dt><dd>Décrit l’image à qui ne la voit pas. À toujours écrire : sans lui, un lecteur d’écran ne peut pas la présenter.</dd>
+</dl>` }
 ];
 
 const $ = id => document.getElementById(id);
