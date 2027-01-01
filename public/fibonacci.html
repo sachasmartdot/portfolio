@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fibonacci : DPR et programmation dynamique</title>
+<style>
+:root{color-scheme:light dark;--fond:#fff;--texte:#1c1c1c;--doux:#5c5c5c;--trait:#bbb;--bleu:#1f4e8c;--D:#cfe0f5;--R:#cdeadb;--C:#f7dfb0;--L:#e2d5f3;--N:#eee}
+@media (prefers-color-scheme:dark){:root{--fond:#161616;--texte:#ededed;--doux:#ababab;--trait:#555;--bleu:#8ab4ee;--D:#1e3a5f;--R:#1d4634;--C:#5a4212;--L:#43305f;--N:#2a2a2a}}
+body{background:var(--fond);color:var(--texte);font:17px/1.6 system-ui,sans-serif;max-width:46rem;margin:0 auto;padding:1.5rem 1rem 3rem}
+h1,h2{font-family:Georgia,serif;line-height:1.25} a{color:var(--bleu)} .doux{color:var(--doux);font-size:.9rem}
+button{font:inherit;padding:.4rem .9rem;margin:0 .3rem .4rem 0;background:transparent;color:var(--bleu);border:1px solid var(--bleu);border-radius:4px;cursor:pointer}
+button[aria-pressed="true"]{background:var(--bleu);color:var(--fond)}
+#zone{overflow-x:auto} svg{width:100%;min-width:600px;height:auto} text{fill:var(--texte);font-size:14px;font-weight:600}
+circle{stroke:var(--texte);stroke-width:1} line{stroke:var(--trait)}
+#msg{font-weight:600;min-height:3.2rem}
+#cahier{display:flex;flex-wrap:wrap;gap:.3rem} #cahier span{border:1px solid var(--trait);border-radius:4px;padding:0 .5rem}
+table{border-collapse:collapse;width:100%} td,th{border-bottom:1px solid var(--trait);padding:.35rem;text-align:left}
+.cle span{display:inline-block;padding:0 .5rem;margin:0 .2rem .2rem 0;border-radius:4px}
+</style>
+</head>
+<body>
+<a href="/">Retour à l’accueil</a>
+<h1>Fibonacci : DPR et programmation dynamique</h1>
+<p class="doux">Par SALLA MBARGA Marc N. S.<br>Publié et modifié le 1er janvier 2027 · Algorithmique</p>
+<p>La suite commence par F(0) = 0 et F(1) = 1. Ensuite, chaque nombre est la somme des deux précédents. On cherche <strong>F(6)</strong>.</p>
+
+<div role="group" aria-label="Paradigme">
+  <button id="dpr">Diviser pour régner</button><button id="pd">Programmation dynamique</button>
+</div>
+<p id="idee"></p>
+<div><button id="prec">Précédent</button><button id="suiv">Suivant</button><button id="tout">Tout voir</button><button id="zero">Recommencer</button></div>
+<p id="msg" aria-live="polite"></p>
+<div id="cahier"></div>
+<p id="compte" class="doux"></p>
+<div id="zone"><svg id="s" viewBox="0 0 680 500" role="img" aria-label="Arbre des appels pour calculer F(6)"></svg></div>
+<p class="cle doux"><span style="background:var(--D)">Diviser</span><span style="background:var(--R)">Réponse directe</span><span style="background:var(--C)">Combiner</span><span style="background:var(--L)">Lu dans le tableau</span> Pointillés : travail évité</p>
+
+<h2>La différence</h2>
+<table>
+<tr><th>Pour F(6)</th><th>DPR</th><th>PD (avec tableau)</th></tr>
+<tr><td>Questions posées</td><td>25</td><td>11</td></tr>
+<tr><td>Additions</td><td>12</td><td>5</td></tr>
+</table>
+<p>Les deux découpent le problème. La programmation dynamique <strong>regarde d’abord le tableau</strong> : si la réponse y est, elle la lit et ne refait rien. Ici, on montre la version descendante, appelée mémoïsation.</p>
+
+<h2>À toi</h2>
+<p>Pour F(4), combien de questions et d’additions dans chaque méthode ? Dessine l’arbre avant de répondre.</p>
+<details><summary>Voir la réponse</summary><p>DPR : 9 questions, 4 additions. PD : 7 questions, 3 additions.</p></details>
+
+<h2>Sources</h2>
+<ul>
+<li>Cormen, Leiserson, Rivest, Stein, <em>Introduction to Algorithms</em>, 3e édition, sections 2.3.1, 15.1 et 15.3.</li>
+<li><a href="https://www.schoolmouv.fr/cours/programmation-dynamique/">SchoolMouv : programmation dynamique</a></li>
+<li><a href="https://moodle.epfl.ch/pluginfile.php/3493746/mod_resource/content/0/notes-semaine-6.pdf">EPFL : notes de la semaine 6</a></li>
+</ul>
+
+<script>
+const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
+let feuille=0; const noeuds=[];
+function construire(n,d){const o={n,d,fils:[],v:n,y:30+d*86};noeuds.push(o);
+ if(n<2)o.x=38+feuille++*50.3;
+ else{const a=construire(n-1,d+1),b=construire(n-2,d+1);o.fils=[a,b];o.x=(a.x+b.x)/2;o.v=a.v+b.v;}
+ return o;}
+const racine=construire(6,0);
+function sous(o){return o.fils.flatMap(f=>[f,...sous(f)]);}
+function etapes(avecTableau){const liste=[],memo={};
+ (function calc(o){
+  if(avecTableau&&o.n in memo){liste.push([o,'L',`F${o.n} est dans le tableau : je lis ${o.v}.`]);return;}
+  if(o.n<2){memo[o.n]=o.v;liste.push([o,'R',`F${o.n} = ${o.v} : je le sais déjà.`]);return;}
+  liste.push([o,'D',`Diviser : F${o.n} demande F${o.n-1} et F${o.n-2}.`]);
+  o.fils.forEach(calc);memo[o.n]=o.v;
+  liste.push([o,'C',`Combiner : F${o.n} = ${o.fils[0].v} + ${o.fils[1].v} = ${o.v}.`]);
+ })(racine);return liste;}
+function creer(nom,att,parent){const e=document.createElementNS(NS,nom);for(const k in att)e.setAttribute(k,att[k]);parent.appendChild(e);return e;}
+noeuds.forEach(o=>o.fils.forEach(f=>f.trait=creer('line',{x1:o.x,y1:o.y+19,x2:f.x,y2:f.y-19},$('s'))));
+noeuds.forEach(o=>{o.g=creer('g',{},$('s'));o.rond=creer('circle',{cx:o.x,cy:o.y,r:19},o.g);
+ creer('text',{x:o.x,y:o.y+5,'text-anchor':'middle'},o.g).textContent='F'+o.n;
+ o.res=creer('text',{x:o.fils.length?o.x+23:o.x,y:o.fils.length?o.y+5:o.y+36,'text-anchor':o.fils.length?'start':'middle'},$('s'));});
+let pd=false,liste=etapes(false),i=0;
+function afficher(){
+ noeuds.forEach(o=>{o.rond.style.fill='var(--N)';o.rond.style.strokeWidth=1;o.rond.style.strokeDasharray='';o.g.style.opacity=1;o.res.textContent='';if(o.trait)o.trait.style.strokeDasharray='';});
+ const c={D:0,R:0,C:0,L:0},tab={};let evites=0;
+ liste.slice(0,i).forEach(([o,t])=>{c[t]++;o.rond.style.fill=`var(--${t})`;
+  if(t!=='D'){o.res.textContent='='+o.v;tab[o.n]=o.v;}
+  if(t==='L')sous(o).forEach(u=>{evites++;u.g.style.opacity=.35;u.rond.style.strokeDasharray='4 3';u.trait.style.strokeDasharray='4 3';});});
+ if(i)liste[i-1][0].rond.style.strokeWidth=4;
+ $('msg').textContent=i?liste[i-1][2]:'Appuie sur Suivant pour chercher F6.';
+ $('idee').textContent=pd?'Avant de calculer, je regarde le tableau.':'Je divise, je résous chaque morceau, je combine. Je ne garde rien pour les autres branches.';
+ $('cahier').innerHTML=pd?[0,1,2,3,4,5,6].map(n=>`<span>F${n} : ${tab[n]??'?'}</span>`).join(''):'';
+ $('compte').textContent=`Étape ${i} sur ${liste.length} · questions : ${c.D+c.R+c.L} · additions : ${c.C}`+(pd?` · lectures : ${c.L} · appels évités : ${evites}`:'');
+ $('dpr').setAttribute('aria-pressed',!pd);$('pd').setAttribute('aria-pressed',pd);
+ $('prec').disabled=i===0;$('suiv').disabled=i===liste.length;
+}
+function choisir(v){pd=v;liste=etapes(v);i=0;afficher();}
+$('dpr').onclick=()=>choisir(false);$('pd').onclick=()=>choisir(true);
+$('suiv').onclick=()=>{i++;afficher();};$('prec').onclick=()=>{i--;afficher();};
+$('tout').onclick=()=>{i=liste.length;afficher();};$('zero').onclick=()=>{i=0;afficher();};
+afficher();
+</script>
+</body>
+</html>
