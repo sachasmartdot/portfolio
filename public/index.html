@@ -1,12 +1,64 @@
 <!doctype html>
 <html lang="fr">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>portfolio - Marc SALLA</title>
-  </head>
-  <body>
-    <h1>Bonjour, je suis Marc SACHAMART.</h1>
-    <p>Mon portfolio arrive bientôt:</p>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marc SALLA - portfolio.</title>
+<style>
+  :root{color-scheme:light dark;--fond:#fff;--texte:#1c1c1c;--doux:#5c5c5c;--trait:#d8d8d8;--bleu:#1f4e8c}
+  @media (prefers-color-scheme:dark){:root{--fond:#161616;--texte:#ededed;--doux:#ababab;--trait:#3a3a3a;--bleu:#8ab4ee}}
+  body{background:var(--fond);color:var(--texte);font:17px/1.6 system-ui,sans-serif;max-width:42rem;margin:0 auto;padding:1.5rem 1rem 3rem}
+  h1,h2{font-family:Georgia,serif;line-height:1.25}
+  h2{margin-top:2.5rem;border-bottom:1px solid var(--trait);padding-bottom:.3rem}
+  a{color:var(--bleu)} .doux{color:var(--doux)}
+  header{display:flex;flex-wrap:wrap;gap:1.25rem;align-items:center}
+  header img{width:10rem;height:auto;border-radius:4px}
+  header div{flex:1;min-width:14rem}
+  details{margin:.4rem 0 .4rem .5rem;padding-left:.75rem;border-left:1px solid var(--trait)}
+  summary{cursor:pointer;padding:.25rem 0;font-weight:600}
+</style>
+</head>
+<body>
+<header>
+  <img src="marc-salla-mbarga-nb.jpg" alt="Portrait de Marc Salla Mbarga" width="960" height="1200">
+  <div>
+    <h1>SALLA MBARGA Marc N. S.</h1>
+    <p class="doux">Étudiant en master Systèmes d’information et génie logiciel<br>Encadreur au groupe de TD Excellence+</p>
+  </div>
+</header>
+
+<p>Je suis passionné de technologie. J’ai obtenu ma licence en informatique fondamentale à l’Université de Yaoundé I en 2026, et j’y poursuis un master. J’aime enseigner : j’encadre souvent des groupes de répétition.</p>
+
+<h2>Projets</h2>
+
+<details open>
+  <summary>Tailor Platform</summary>
+  <p>Place de marché de vêtements sur mesure de tailleurs africains. J’ai participé à son développement de bout en bout : conception (Figma), mobile (Flutter), web (PHP, Firebase) et mise en production.</p>
+  <p><a href="https://tailor.arited.org">Voir la plateforme</a></p>
+</details>
+
+<details>
+  <summary>Travaux dirigés</summary>
+  <details>
+    <summary>Groupe Excellence+</summary>
+    <details>
+      <summary>Paradigmes algorithmiques</summary>
+      <p><strong>Fibonacci</strong> : simulation en préparation. Elle arrivera bientôt, revenez faire un tour.</p>
+      <p><strong>Factorielle</strong> : en préparation.</p>
+    </details>
+  </details>
+</details>
+
+<details>
+  <summary>Ce portfolio</summary>
+  <p><a href="tuto.html">Comment je le construis, étape par étape</a></p>
+</details>
+
+<h2>Contact</h2>
+<ul>
+  <li><a href="mailto:sachamart.salla@facsciences-uy1.cm">sachamart.salla@facsciences-uy1.cm</a></li>
+  <li><a href="https://www.linkedin.com/in/marc-salla-6929a7236">LinkedIn</a></li>
+  <li><a href="https://github.com/sachasmartdot">GitHub</a></li>
+</ul>
+</body>
 </html>
